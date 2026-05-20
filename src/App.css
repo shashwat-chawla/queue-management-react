@@ -1,0 +1,374 @@
+/* Main Container layout */
+.app {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Header Styling */
+header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+header h1 {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-size: 2.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+  filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.15));
+}
+
+header p {
+  font-size: 1.1rem;
+  color: var(--text-400);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+}
+
+/* Main Grid Layout */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Glassmorphic Card Base */
+.queue-form,
+.queue-display {
+  background: var(--card-bg);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.queue-form::before,
+.queue-display::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.queue-form:hover,
+.queue-display:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.12);
+}
+
+.queue-form h2,
+.queue-display h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 28px;
+  text-transform: capitalize;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.queue-form input[type="text"],
+.queue-form select {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: rgba(31, 41, 55, 0.6);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  color: var(--text-100);
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition-normal);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.queue-form select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  padding-right: 48px;
+}
+
+.queue-form input[type="text"]::placeholder {
+  color: var(--text-500);
+}
+
+.queue-form input[type="text"]:focus,
+.queue-form select:focus {
+  border-color: var(--primary);
+  background-color: rgba(17, 24, 39, 0.9);
+  box-shadow: 0 0 0 3px var(--primary-glow), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.queue-form select option {
+  background-color: var(--bg-dark-800);
+  color: var(--text-100);
+  padding: 10px;
+}
+
+/* Submit Button */
+.queue-form button[type="submit"] {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: var(--text-white);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px var(--primary-glow);
+  transition: var(--transition-normal);
+  position: relative;
+  z-index: 1;
+}
+
+.queue-form button[type="submit"] svg {
+  font-size: 1.1rem;
+}
+
+.queue-form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+  filter: brightness(1.1);
+}
+
+.queue-form button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* Display List Styles */
+.empty-queue {
+  color: var(--text-400);
+  text-align: center;
+  padding: 40px 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Queue Item Card */
+.queue-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  transition: var(--transition-normal);
+  animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.queue-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.customer-info h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-white);
+  text-transform: capitalize;
+}
+
+.customer-info p {
+  font-size: 0.9rem;
+  color: var(--text-400);
+  text-transform: capitalize;
+}
+
+/* Smart Custom Badge Background & Borders */
+.status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+  border: 1px solid currentColor;
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+/* Button Actions Group */
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Action Buttons Styling */
+.serve-btn,
+.complete-btn,
+.remove-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-family: inherit;
+  transition: var(--transition-fast);
+  text-transform: capitalize;
+}
+
+/* Serve Button */
+.serve-btn {
+  background: var(--success);
+  color: var(--text-white);
+  box-shadow: 0 2px 8px var(--success-glow);
+}
+
+.serve-btn:hover {
+  background: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+}
+
+/* Complete Button */
+.complete-btn {
+  background: var(--info);
+  color: var(--text-white);
+  box-shadow: 0 2px 8px var(--info-glow);
+}
+
+.complete-btn:hover {
+  background: #0891b2;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.45);
+}
+
+/* Remove Button */
+.remove-btn {
+  background: var(--danger);
+  color: var(--text-white);
+  box-shadow: 0 2px 8px var(--danger-glow);
+}
+
+.remove-btn:hover {
+  background: var(--danger-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.45);
+}
+
+/* Active states for buttons */
+.serve-btn:active,
+.complete-btn:active,
+.remove-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsiveness */
+@media (max-width: 900px) {
+  #root {
+    padding: 24px 12px;
+  }
+  
+  .app {
+    gap: 30px;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .queue-form,
+  .queue-display {
+    padding: 24px;
+  }
+
+  .queue-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .serve-btn,
+  .complete-btn,
+  .remove-btn {
+    flex: 1;
+    padding: 10px;
+  }
+}
